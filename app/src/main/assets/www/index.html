@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"./react.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"./react-dom.js"};</script>
+<style>@font-face{font-family:Geist;src:url(fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900}@font-face{font-family:'Geist Mono';src:url(fonts/GeistMono-Variable.woff2) format("woff2");font-weight:100 900}</style>
+<title>Bostanlı Kalkış</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="theme-color" content="#f4f2ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1d1c1a"></rect><rect x="30" y="30" width="40" height="40" rx="8" fill="#e8a35c"></rect></svg></template>
+<style>body{margin:0;background:#e6e3dd;color:#1d1c1a;font-family:Geist,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:#1d1c1a}a:hover{color:#6b665d}button,input,textarea{font-family:inherit}</style>
+</helmet>
+<div style="min-height:100vh;display:flex;justify-content:center">
+<main style="width:100%;max-width:430px;min-height:100vh;background:#f4f2ee;box-sizing:border-box;padding:22px 18px 36px;display:flex;flex-direction:column;gap:22px">
+
+<header style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <span style="font:500 12px/1.2 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#6b665d">{{ dateLabel }}</span>
+    <h1 style="margin:0;font:600 28px/1.05 Geist,sans-serif;letter-spacing:-.02em">Bostanlı İskele</h1>
+    <span style="font:400 14px/1.3 Geist,sans-serif;color:#6b665d">Kalkış saatleri · {{ dayLabel }}</span>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px">
+    <span style="font:500 26px/1 'Geist Mono',monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em">{{ clock }}</span>
+    <span style="font:400 11px/1.2 'Geist Mono',monospace;color:#6b665d;text-transform:uppercase;letter-spacing:.06em">{{ clockNote }}</span>
+  </div>
+</header>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+  <div style="display:flex;gap:4px;padding:4px;background:#e8e5df;border-radius:12px">
+    <sc-for list="{{ modeTabs }}" as="t" hint-placeholder-count="2">
+      <button onClick="{{ t.onClick }}" style="flex:1;height:36px;border:0;border-radius:9px;font:500 14px Geist,sans-serif;cursor:pointer;background:{{ t.bg }};color:#1d1c1a;box-shadow:{{ t.shadow }}">{{ t.label }}</button>
+    </sc-for>
+  </div>
+  <sc-if value="{{ isPlan }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <input type="time" value="{{ planTime }}" onChange="{{ onPlanTime }}" style="height:40px;padding:0 12px;border:1px solid #d6d2ca;border-radius:10px;background:#fff;font:500 16px 'Geist Mono',monospace;color:#1d1c1a">
+    </div>
+  </sc-if>
+</div>
+
+<sc-if value="{{ hasHero }}" hint-placeholder-val="{{ true }}">
+<section style="background:#1d1c1a;color:#f4f2ee;border-radius:22px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;align-items:center;gap:10px">
+    <span style="display:inline-flex;align-items:center;justify-content:center;min-width:48px;height:30px;border-radius:8px;font:600 16px 'Geist Mono',monospace;color:#1d1c1a;background:{{ hero.color }}">{{ hero.line }}</span>
+    <span style="font:500 15px Geist,sans-serif">→ {{ hero.dest }}</span>
+    <span style="margin-left:auto;font:500 11px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#a9a49a">{{ hero.tag }}</span>
+  </div>
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span style="font:400 12px Geist,sans-serif;color:#a9a49a">En yakın kalkış</span>
+      <span style="font:500 64px/1 'Geist Mono',monospace;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ hero.time }}</span>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-bottom:4px">
+      <span style="font:400 12px Geist,sans-serif;color:#a9a49a">Kalan</span>
+      <span style="font:600 20px/1 'Geist Mono',monospace;font-variant-numeric:tabular-nums;white-space:nowrap">{{ hero.countdown }}</span>
+    </div>
+  </div>
+  <sc-if value="{{ hero.hasSame }}" hint-placeholder-val="{{ false }}">
+    <span style="font:400 13px Geist,sans-serif;color:#a9a49a">{{ hero.sameNote }}</span>
+  </sc-if>
+  <div style="height:4px;border-radius:4px;background:rgba(244,242,238,.14);overflow:hidden">
+    <div style="height:100%;border-radius:4px;transition:width 1s linear;width:{{ hero.progress }};background:{{ hero.color }}"></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;font:400 13px/1.3 Geist,sans-serif;color:#a9a49a;gap:10px">
+    <span>{{ hero.prevNote }}</span>
+    <span>{{ hero.leaveNote }}</span>
+  </div>
+</section>
+</sc-if>
+
+<section style="display:flex;flex-direction:column;gap:8px">
+  <h2 style="margin:0;font:600 13px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#6b665d">Hat bazında</h2>
+  <div style="background:#fff;border-radius:16px;border:1px solid #e6e2da;overflow:hidden">
+    <sc-for list="{{ lineRows }}" as="l" hint-placeholder-count="7">
+      <div onClick="{{ l.onClick }}" style="display:flex;align-items:center;gap:12px;padding:11px 14px;cursor:pointer;border-top:{{ l.divider }}">
+        <span style="display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:24px;border-radius:6px;font:600 13px 'Geist Mono',monospace;color:#1d1c1a;background:{{ l.color }}">{{ l.id }}</span>
+        <span style="display:flex;flex-direction:column;gap:1px;flex:1;min-width:0">
+          <span style="font:500 14px/1.2 Geist,sans-serif">{{ l.dest }}</span>
+          <span style="font:400 12px/1.2 Geist,sans-serif;color:#6b665d">{{ l.after }}</span>
+        </span>
+        <span style="display:flex;flex-direction:column;align-items:flex-end;gap:1px">
+          <span style="font:600 18px/1.1 'Geist Mono',monospace;font-variant-numeric:tabular-nums">{{ l.time }}</span>
+          <span style="font:500 12px 'Geist Mono',monospace;color:{{ l.relColor }}">{{ l.rel }}</span>
+        </span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:8px">
+  <h2 style="margin:0;font:600 13px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#6b665d">Sonraki kalkışlar</h2>
+  <div style="background:#fff;border-radius:16px;border:1px solid #e6e2da;overflow:hidden">
+    <sc-for list="{{ upcoming }}" as="u" hint-placeholder-count="8">
+      <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:{{ u.divider }}">
+        <span style="font:600 17px 'Geist Mono',monospace;font-variant-numeric:tabular-nums;min-width:52px">{{ u.time }}</span>
+        <span style="display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:24px;border-radius:6px;font:600 13px 'Geist Mono',monospace;color:#1d1c1a;background:{{ u.color }}">{{ u.line }}</span>
+        <span style="font:400 14px Geist,sans-serif;color:#3d3a35;flex:1;min-width:0">{{ u.dest }}</span>
+        <span style="font:500 13px 'Geist Mono',monospace;color:#6b665d;white-space:nowrap">{{ u.rel }}</span>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+  <h2 style="margin:0;font:600 13px 'Geist Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#6b665d">Tüm saatler</h2>
+  <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <sc-for list="{{ ttLineTabs }}" as="t" hint-placeholder-count="7">
+      <button onClick="{{ t.onClick }}" style="height:34px;padding:0 11px;border-radius:9px;font:600 13px 'Geist Mono',monospace;cursor:pointer;background:{{ t.bg }};color:{{ t.fg }};border:{{ t.border }}">{{ t.label }}</button>
+    </sc-for>
+  </div>
+  <sc-if value="{{ ttHasTimes }}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">
+      <sc-for list="{{ ttCells }}" as="c" hint-placeholder-count="20">
+        <span style="text-align:center;padding:9px 0;border-radius:8px;font:500 14px 'Geist Mono',monospace;font-variant-numeric:tabular-nums;background:{{ c.bg }};color:{{ c.fg }};font-weight:{{ c.weight }}">{{ c.label }}</span>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ ttEmpty }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:16px;border:1px dashed #cfcac1;border-radius:12px;font:400 14px/1.45 Geist,sans-serif;color:#3d3a35">{{ ttEmptyText }}</div>
+  </sc-if>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <button onClick="{{ togglePaste }}" style="height:36px;padding:0 14px;border-radius:9px;border:1px solid #d6d2ca;background:#fff;font:500 13px Geist,sans-serif;color:#1d1c1a;cursor:pointer">{{ pasteBtnLabel }}</button>
+    <sc-if value="{{ ttIsCustom }}" hint-placeholder-val="{{ false }}">
+      <span style="font:400 12px Geist,sans-serif;color:#6b665d">Elle girilmiş saatler</span>
+      <button onClick="{{ resetCustom }}" style="border:0;background:none;padding:0;font:500 13px Geist,sans-serif;color:#1d1c1a;text-decoration:underline;cursor:pointer">Sıfırla</button>
+    </sc-if>
+  </div>
+  <sc-if value="{{ pasteOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:8px;padding:14px;background:#fff;border:1px solid #e6e2da;border-radius:14px">
+      <span style="font:500 14px/1.35 Geist,sans-serif">{{ pasteTitle }}</span>
+      <span style="font:400 12px/1.45 Geist,sans-serif;color:#6b665d">ESHOT sayfasında ilgili günün yalnızca “BOSTANLI İSKELE Kalkış” listesini kopyalayıp buraya yapıştırın. Metindeki tüm SS:DD saatleri otomatik ayıklanır.</span>
+      <textarea value="{{ pasteText }}" onChange="{{ onPasteText }}" rows="5" placeholder="06:40 07:00 07:20 …" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #d6d2ca;border-radius:10px;font:400 14px/1.4 'Geist Mono',monospace;color:#1d1c1a;background:#faf9f6;resize:vertical"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span style="font:500 12px 'Geist Mono',monospace;color:#6b665d">{{ pasteCount }}</span>
+        <button onClick="{{ savePaste }}" style="height:36px;padding:0 16px;border-radius:9px;border:0;background:#1d1c1a;color:#f4f2ee;font:500 13px Geist,sans-serif;cursor:pointer">Kaydet</button>
+      </div>
+    </div>
+  </sc-if>
+</section>
+
+<footer style="font:400 12px/1.5 Geist,sans-serif;color:#6b665d;display:flex;flex-direction:column;gap:4px">
+  <span>Yalnızca hafta içi tarifesi gösterilir; saatler 27.11.2026'da güncellendi. Trafik ve hava koşullarına göre değişebilir. Resmi tatillerde Pazar tarifesi uygulanabilir.</span>
+  <a href="{{ eshotUrl }}" target="_blank">eshot.gov.tr › {{ ttLineLabel }} ulaşım saatleri</a>
+</footer>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;walkMinutes&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:0,&quot;min&quot;:0,&quot;max&quot;:30,&quot;unit&quot;:&quot;dk&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Ayarlar&quot;},&quot;upcomingCount&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:8,&quot;min&quot;:3,&quot;max&quot;:20,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Ayarlar&quot;}}">
+const RAW = {
+  '447': { dest: 'Evka 6', hue: 20, data: {
+    wk: '07:10 07:40 08:10 08:35 09:00 09:40 10:20 11:00 11:40 12:20 13:00 13:40 14:20 15:00 15:40 16:20 16:50 17:20 17:50 18:25 19:04 19:40 20:20 21:05 21:40 22:15 22:50 23:25 00:10',
+    sat: '07:10 07:45 08:23 09:00 09:40 10:23 11:00 11:40 12:20 12:50 13:20 13:50 14:20 14:50 15:20 15:50 16:20 16:50 17:20 17:50 18:20 18:50 19:20 19:55 20:30 21:05 21:40 22:15 22:50 23:25 00:10',
+    sun: '07:10 07:45 08:20 09:00 09:40 10:20 11:00 11:40 12:20 13:00 13:40 14:20 15:00 15:40 16:20 17:00 17:40 18:20 19:00 19:40 20:20 21:00 21:40 22:20 23:00 23:40 00:10' } },
+  '428': { dest: 'Egekent 2', hue: 60, data: {
+    wk: '06:50 07:05 07:20 07:40 08:00 08:20 08:40 09:00 09:26 09:52 10:15 10:38 11:01 11:24 11:47 12:10 12:33 12:56 13:19 13:42 14:05 14:28 14:50 15:10 15:20 15:35 15:55 16:05 16:20 16:35 16:50 17:05 17:20 17:35 17:50 18:05 18:20 18:35 18:50 19:05 19:20 19:35 19:50 20:05 20:25 20:50 21:15 21:40 22:05 22:30 22:55 23:20 23:40 00:00',
+    sat: '06:50 07:05 07:25 07:40 07:55 08:10 08:30 09:00 09:35 10:10 10:30 11:00 11:30 12:00 12:30 13:05 13:30 13:55 14:20 14:45 15:10 15:35 16:00 16:20 16:40 17:00 17:20 17:40 18:00 18:20 18:40 19:00 19:20 19:40 20:00 20:20 20:40 21:00 21:20 21:40 22:05 22:30 22:55 23:20 23:40 00:00',
+    sun: '04:20 06:00 06:50 07:15 07:40 08:05 08:30 08:55 09:20 09:45 10:10 10:35 11:00 11:25 12:00 12:25 12:50 13:15 13:40 14:05 14:30 14:55 15:20 15:45 16:10 16:35 17:00 17:25 17:50 18:15 18:40 19:05 19:30 19:55 20:20 20:45 21:10 21:35 22:00 22:25 22:50 23:15 23:40 00:10' } },
+  '429': { dest: 'Güzeltepe', hue: 115, data: {
+    wk: '06:40 07:00 07:23 07:41 07:59 08:17 08:35 09:05 09:35 10:05 10:35 11:05 11:35 12:05 12:35 13:05 13:35 14:05 14:35 15:05 15:35 15:50 16:10 16:30 16:50 17:10 17:30 17:50 18:10 18:30 18:50 19:10 19:30 19:50 20:10 20:30 21:10 21:40 22:10 22:50 23:30 00:10',
+    sat: '06:45 07:10 07:38 08:04 08:25 08:54 09:20 09:50 10:20 10:50 11:24 11:50 12:20 12:50 13:24 13:50 14:20 14:50 15:24 15:50 16:20 16:50 17:20 17:50 18:20 18:50 19:20 19:50 20:20 20:50 21:34 22:14 22:54 23:34 00:10',
+    sun: '07:00 07:40 08:20 09:00 09:40 10:25 11:10 11:55 12:40 13:25 14:10 14:55 15:40 16:25 17:10 17:55 18:40 19:25 20:10 20:55 21:40 22:20 23:00 23:40 00:10' } },
+  '443': { dest: 'Egekent', hue: 230, data: {
+    wk: '06:40 06:55 07:07 07:20 07:35 07:50 08:05 08:30 08:50 09:25 09:50 10:15 10:41 11:07 11:33 11:59 12:25 12:51 13:17 13:43 14:09 14:35 15:01 15:27 15:54 16:11 16:28 16:45 17:04 17:19 17:36 17:53 18:10 18:35 18:50 19:03 19:19 19:35 19:55 20:20 20:50 21:15 21:40 22:05 22:30 22:55 23:20 23:45 00:10',
+    sat: '06:45 07:03 07:21 07:39 08:00 08:25 08:50 09:18 09:40 10:05 10:30 10:55 11:20 11:50 12:10 12:35 13:05 13:30 14:05 14:30 14:55 15:20 15:48 16:10 16:35 17:03 17:25 17:50 18:18 18:40 19:05 19:30 19:40 20:05 20:30 20:55 21:20 21:40 22:05 22:30 22:50 23:20 23:45 00:10',
+    sun: '06:40 07:00 07:20 07:40 08:00 08:20 08:40 09:00 09:20 09:40 10:05 10:30 10:55 11:20 11:45 12:10 12:35 13:00 13:25 13:50 14:15 14:40 15:05 15:30 15:55 16:20 16:45 17:10 17:35 18:00 18:25 18:50 19:15 19:40 20:05 20:30 20:55 21:20 21:45 22:10 22:35 23:05 23:30 00:00' } },
+  '445': { dest: 'Evka 2', hue: 175, data: { wk: '06:15 06:35 06:50 07:20 07:35 07:55 08:25 08:55 09:25 09:55 10:25 10:55 11:25 11:55 12:25 12:55 13:25 13:55 14:25 14:55 15:25 15:50 16:15 16:40 17:05 17:30 17:50 18:20 18:45 19:10 19:35 19:55 20:25 21:10 21:55 22:40 23:25 00:10', sat: '', sun: '' } },
+  '446': { dest: 'Evka 5', hue: 290, data: { wk: '06:35 06:50 07:05 07:25 07:55 08:16 08:37 09:00 09:25 09:45 10:05 10:25 10:47 11:09 11:31 11:53 12:15 12:37 12:59 13:21 13:43 14:05 14:27 14:49 15:11 15:33 15:55 16:07 16:24 16:41 17:00 17:15 17:40 17:55 18:06 18:25 18:40 19:05 19:20 19:35 19:55 20:20 20:50 21:15 21:40 22:05 22:30 22:55 23:20 23:45 00:10', sat: '', sun: '' } },
+  '229': { dest: 'Yakakent', hue: 340, data: { wk: '07:07 07:30 07:52 08:15 08:37 09:10 09:45 10:20 10:55 11:30 12:05 12:40 13:15 13:50 14:25 15:00 15:35 16:10 16:35 16:55 17:20 17:35 18:05 18:25 18:50 19:10 19:35 19:50 20:20 20:50 21:30 22:10 22:50 23:45 00:30', sat: '', sun: '' } },
+  '820': { dest: 'Harmandalı', hue: 90, data: { wk: '06:15 06:50 07:10 07:20 07:40 08:10 08:40 09:10 09:40 10:10 10:40 11:10 11:40 12:10 12:40 13:10 13:40 14:10 14:40 15:10 15:40 16:00 16:20 16:40 17:00 17:20 17:40 18:00 18:20 18:40 19:00 19:20 19:40 20:05 20:35 21:05 21:35 22:05 22:35 23:05 23:35 00:10', sat: '', sun: '' } },
+  '827': { dest: 'Ulukent Aktarma', hue: 205, data: { wk: '07:00 07:35 08:05 08:30 09:00 09:40 10:10 10:40 11:10 11:40 12:10 12:40 13:10 13:40 14:10 14:40 15:10 15:45 16:20 16:55 17:30 18:05 18:40 19:15 19:50 20:25 21:00 21:35 22:05 22:40 23:20 23:55 00:30', sat: '', sun: '' } },
+  '595': { dest: '9 Eylül Mah.', hue: 260, data: { wk: '06:35 07:10 07:55 08:25 09:05 10:10 10:55 11:50 12:45 13:40 14:35 15:30 16:05 16:41 17:23 18:05 18:47 19:29 20:11 20:53 21:35 22:15 23:00 00:10', sat: '', sun: '' } }
+};
+const ORDER = ['447', '428', '429', '443', '445', '446', '229', '820', '827', '595'];
+const CUT = 180;
+const toM = t => { const [h, m] = t.split(/[:.]/).map(Number); let v = h * 60 + m; return v < CUT ? v + 1440 : v; };
+const parseList = str => (str.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/g) || []).map(toM).sort((a, b) => a - b).filter((v, i, a) => i === 0 || v !== a[i - 1]);
+const BASE = {};
+ORDER.forEach(id => {
+  const d = {};
+  ['wk', 'sat', 'sun'].forEach(k => d[k] = parseList(RAW[id].data[k]));
+  BASE[id] = { dest: RAW[id].dest, color: 'oklch(0.78 0.13 ' + RAW[id].hue + ')', data: d };
+});
+const DAY_LABEL = { wk: 'Hafta içi', sat: 'Cumartesi', sun: 'Pazar' };
+const pad = n => String(n).padStart(2, '0');
+const fmt = v => { const x = ((Math.round(v) % 1440) + 1440) % 1440; return pad(Math.floor(x / 60)) + ':' + pad(x % 60); };
+const dayOf = d => 'wk';
+const rel = diff => {
+  if (diff < 1) return 'şimdi';
+  if (diff < 60) return Math.floor(diff) + ' dk';
+  const h = Math.floor(diff / 60), m = Math.floor(diff % 60);
+  return h + ' sa' + (m ? ' ' + m + ' dk' : '');
+};
+const STORE = 'bostanli-kalkis-lines-v2';
+const CSTORE = 'bostanli-kalkis-custom-v1';
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+class Component extends DCLogic {
+  state = {
+    lines: (() => { const v = load(STORE, null); return Array.isArray(v) && v.length ? v : ORDER.slice(); })(),
+    custom: load(CSTORE, {}),
+    mode: 'now', planTime: '08:00', planDay: null, ttLine: '447', ttDay: null,
+    pasteOpen: false, pasteText: ''
+  };
+  componentDidMount() { this.timer = setInterval(() => this.forceUpdate(), 1000); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  lines() {
+    const c = this.state.custom || {};
+    const out = {};
+    ORDER.forEach(id => {
+      const d = { ...BASE[id].data };
+      if (c[id]) Object.keys(c[id]).forEach(k => d[k] = parseList(c[id][k]));
+      out[id] = { ...BASE[id], data: d };
+    });
+    return out;
+  }
+  setLines(lines) {
+    lines = ORDER.filter(x => lines.includes(x));
+    save(STORE, lines);
+    this.setState({ lines });
+  }
+  toggleLine(id) {
+    const s = this.state.lines;
+    let next = s.includes(id) ? s.filter(x => x !== id) : [...s, id];
+    if (!next.length) next = [id];
+    this.setLines(next);
+  }
+  tab(active) {
+    return active ? { bg: '#1d1c1a', fg: '#f4f2ee', border: '1px solid #1d1c1a' } : { bg: 'transparent', fg: '#1d1c1a', border: '1px solid #d6d2ca' };
+  }
+  renderVals() {
+    const s = this.state;
+    const LINES = this.lines();
+    const walk = Number(this.props.walkMinutes ?? 0) || 0;
+    const count = Number(this.props.upcomingCount ?? 8) || 8;
+    const real = new Date();
+    let day, nextDay, nowM;
+    if (s.mode === 'plan') {
+      day = s.planDay || dayOf(real);
+      nextDay = { wk: 'wk', sat: 'sun', sun: 'wk' }[day];
+      nowM = toM(s.planTime || '08:00');
+    } else {
+      nowM = real.getHours() * 60 + real.getMinutes() + real.getSeconds() / 60;
+      const svc = new Date(real);
+      if (nowM < CUT) { svc.setDate(svc.getDate() - 1); nowM += 1440; }
+      day = dayOf(svc);
+      const nx = new Date(svc); nx.setDate(nx.getDate() + 1);
+      nextDay = dayOf(nx);
+    }
+    const target = nowM + walk;
+
+    const events = [];
+    ORDER.forEach(id => {
+      const L = LINES[id];
+      L.data[day].forEach(m => events.push({ line: id, m, tomorrow: false }));
+      L.data[nextDay].forEach(m => events.push({ line: id, m: m + 1440, tomorrow: true }));
+    });
+    events.sort((a, b) => a.m - b.m);
+    const upcoming = events.filter(e => e.m >= target);
+    const past = events.filter(e => e.m < target);
+    const first = upcoming[0];
+    const prev = past[past.length - 1];
+
+    let hero = null;
+    if (first) {
+      const secs = Math.max(0, Math.round((first.m - nowM) * 60));
+      const countdown = secs < 3600 ? Math.floor(secs / 60) + ' dk ' + pad(secs % 60) + ' sn' : Math.floor(secs / 3600) + ' sa ' + Math.floor((secs % 3600) / 60) + ' dk';
+      const after = upcoming.find(e => e.m > first.m);
+      const same = upcoming.filter(e => e.m === first.m && e.line !== first.line).map(e => e.line);
+      const span = prev ? first.m - prev.m : 30;
+      const done = prev ? nowM - prev.m : span - (first.m - nowM);
+      const p = Math.min(100, Math.max(0, (done / span) * 100));
+      hero = {
+        line: first.line, dest: LINES[first.line].dest, color: LINES[first.line].color,
+        countdown, hasSame: same.length > 0, sameNote: 'Aynı saatte: ' + same.join(', '), time: fmt(first.m), progress: p.toFixed(1) + '%',
+        tag: first.tomorrow ? 'Yarın' : (s.mode === 'plan' ? 'Plan' : 'Sıradaki'),
+        prevNote: prev ? 'Önceki: ' + fmt(prev.m) + ' · ' + prev.line : 'Günün ilk seferi',
+        leaveNote: walk > 0 ? 'En geç ' + fmt(first.m - walk) + "'de çık" : (after ? 'Sonra: ' + fmt(after.m) + ' · ' + after.line : '')
+      };
+    }
+
+    const lineRows = ORDER.map((id, i) => {
+      const L = LINES[id];
+      const hasData = L.data[day].length > 0;
+      const list = upcoming.filter(e => e.line === id);
+      const n = list[0], a = list[1];
+      const openTt = () => this.setState({ ttLine: id, ttDay: null, pasteOpen: !hasData, pasteText: '' });
+      if (!hasData) return { id, dest: L.dest, color: L.color, time: '—', rel: 'saat ekle', relColor: '#1d1c1a', after: DAY_LABEL[day] + ' saatleri girilmedi', divider: i ? '1px solid #efece6' : '0', onClick: openTt };
+      return {
+        id, dest: L.dest, color: L.color, divider: i ? '1px solid #efece6' : '0', onClick: openTt,
+        time: n ? fmt(n.m) : '—',
+        rel: n ? (n.tomorrow ? 'yarın' : rel(n.m - nowM)) : '',
+        relColor: '#6b665d',
+        after: a ? 'ardından ' + fmt(a.m) + (a.tomorrow && !n.tomorrow ? ' (yarın)' : '') : 'bugün başka sefer yok'
+      };
+    });
+
+    const upList = upcoming.slice(0, count).map((e, i) => ({
+      time: fmt(e.m), line: e.line, dest: LINES[e.line].dest, color: LINES[e.line].color,
+      rel: e.tomorrow ? 'yarın' : rel(e.m - nowM), divider: i === 0 ? '0' : '1px solid #efece6'
+    }));
+
+    const ttDay = s.ttDay || day;
+    const ttLine = s.ttLine;
+    const ttList = LINES[ttLine].data[ttDay];
+    const live = ttDay === day;
+    const nextIdx = live ? ttList.findIndex(m => m >= target) : -1;
+    const ttCells = ttList.map((m, i) => {
+      const isPast = live && (nextIdx === -1 || i < nextIdx);
+      const isNext = i === nextIdx;
+      return { label: fmt(m), bg: isNext ? LINES[ttLine].color : isPast ? 'transparent' : '#fff', fg: isPast ? '#b3aea5' : '#1d1c1a', weight: isNext ? 700 : 500 };
+    });
+    const ttIsCustom = !!(s.custom[ttLine] && s.custom[ttLine][ttDay]);
+    const pasteN = parseList(s.pasteText || '').length;
+    const allOn = s.lines.length === ORDER.length;
+
+    return {
+      dateLabel: real.toLocaleDateString('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' }),
+      dayLabel: DAY_LABEL[day],
+      clock: s.mode === 'plan' ? s.planTime : pad(real.getHours()) + ':' + pad(real.getMinutes()),
+      clockNote: s.mode === 'plan' ? 'planlanan' : ':' + pad(real.getSeconds()),
+      isPlan: s.mode === 'plan',
+      planTime: s.planTime,
+      onPlanTime: e => this.setState({ planTime: e.target.value || '08:00' }),
+      modeTabs: [['now', 'Şimdi'], ['plan', 'Saat seç']].map(([k, label]) => ({
+        label, bg: s.mode === k ? '#fff' : 'transparent', shadow: s.mode === k ? '0 1px 2px rgba(0,0,0,.08)' : 'none',
+        onClick: () => this.setState({ mode: k, ttDay: null })
+      })),
+      planDayTabs: ['wk', 'sat', 'sun'].map(k => ({ label: DAY_LABEL[k], ...this.tab(day === k), onClick: () => this.setState({ planDay: k, ttDay: null }) })),
+      toggleAllLabel: allOn ? 'Yalnızca 428 + 443' : 'Tümünü seç',
+      toggleAll: () => this.setLines(allOn ? ['428', '443'] : ORDER.slice()),
+      lineChips: ORDER.map(id => {
+        const on = s.lines.includes(id);
+        const hasData = LINES[id].data[day].length > 0;
+        return {
+          id, dest: LINES[id].dest, color: LINES[id].color,
+          state: !hasData ? 'Saat yok' : on ? 'Takipte' : 'Gizli',
+          bg: on ? '#fff' : 'transparent', border: on ? '1px solid #d6d2ca' : '1px dashed #cfcac1', opacity: on ? 1 : 0.55,
+          onClick: () => this.toggleLine(id)
+        };
+      }),
+      hasHero: !!hero,
+      hero: hero || {},
+      lineRows,
+      upcoming: upList,
+      ttLineTabs: ORDER.map(id => ({ label: id, ...this.tab(ttLine === id), onClick: () => this.setState({ ttLine: id, pasteOpen: false, pasteText: '' }) })),
+      ttDayTabs: ['wk', 'sat', 'sun'].map(k => ({ label: DAY_LABEL[k], ...this.tab(ttDay === k), onClick: () => this.setState({ ttDay: k, pasteText: '' }) })),
+      ttCells,
+      ttHasTimes: ttList.length > 0,
+      ttEmpty: ttList.length === 0,
+      ttEmptyText: ttLine + ' için ' + DAY_LABEL[ttDay] + ' saatleri henüz yok. Aşağıdan ESHOT sayfasındaki listeyi yapıştırarak ekleyebilirsiniz.',
+      ttIsCustom,
+      resetCustom: () => {
+        const custom = { ...s.custom, [ttLine]: { ...(s.custom[ttLine] || {}) } };
+        delete custom[ttLine][ttDay];
+        save(CSTORE, custom);
+        this.setState({ custom });
+      },
+      pasteOpen: s.pasteOpen,
+      pasteBtnLabel: s.pasteOpen ? 'Kapat' : (ttList.length ? 'Saatleri güncelle' : 'Saatleri yapıştır'),
+      togglePaste: () => this.setState({ pasteOpen: !s.pasteOpen, pasteText: '' }),
+      pasteTitle: ttLine + ' · ' + DAY_LABEL[ttDay] + ' · Bostanlı İskele kalkış',
+      pasteText: s.pasteText,
+      onPasteText: e => this.setState({ pasteText: e.target.value }),
+      pasteCount: pasteN ? pasteN + ' saat bulundu' : 'Saat bulunamadı',
+      savePaste: () => {
+        if (!pasteN) return;
+        const custom = { ...s.custom, [ttLine]: { ...(s.custom[ttLine] || {}), [ttDay]: s.pasteText } };
+        save(CSTORE, custom);
+        this.setState({ custom, pasteOpen: false, pasteText: '' });
+      },
+      ttLineLabel: ttLine,
+      eshotUrl: 'https://www.eshot.gov.tr/tr/UlasimSaatleri/' + ttLine + '/288'
+    };
+  }
+}
+</script>
+</body>
+</html>
